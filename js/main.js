@@ -961,12 +961,34 @@ function initScrollReveal() {
 function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
-  form.addEventListener('submit', e => {
+
+  const startedAt = form.querySelector('[name="form_started_at"]');
+  const honeypot = form.querySelector('[name="ibo_hp"]');
+  const minFillMs = 3000;
+
+  const markStarted = () => {
+    if (startedAt) startedAt.value = String(Date.now());
+  };
+  markStarted();
+
+  const showSuccess = () => {
     const success = document.getElementById('form-success');
-    if (success) {
-      success.style.display = 'block';
-      setTimeout(() => { success.style.display = 'none'; }, 6000);
+    if (!success) return;
+    success.style.display = 'block';
+    setTimeout(() => { success.style.display = 'none'; }, 6000);
+  };
+
+  form.addEventListener('submit', e => {
+    const filledTooFast = startedAt && (Date.now() - Number(startedAt.value) < minFillMs);
+    const honeypotFilled = honeypot && honeypot.value.trim() !== '';
+    if (filledTooFast || honeypotFilled) {
+      e.preventDefault();
+      form.reset();
+      markStarted();
+      showSuccess();
+      return;
     }
+    showSuccess();
   });
 }
 

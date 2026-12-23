@@ -1028,6 +1028,14 @@ body.nav-mobile-menu-open .nav-menu-backdrop {
   background: var(--white);
 }
 .form-group textarea { min-height: 130px; resize: vertical; }
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 .form-success {
   display: none;
   background: #e3eaf5;
